@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HIMAJA | Food Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>HIMAJA ADMIN</h2>
+    <a href="{{ url_for('admin_foods') }}">Back to Foods</a>
+</nav>
+
+<main class="form-container">
+
+    <h1>{{ "Edit Food" if food else "Add New Food" }}</h1>
+
+    <form method="POST">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label>Food Name</label>
+        <input type="text" name="name"
+               value="{{ food.name if food else '' }}"
+               maxlength="100" required>
+
+        <label>Description</label>
+        <textarea name="description" rows="4">{{ food.description if food else '' }}</textarea>
+
+        <label>Price (₹)</label>
+        <input type="number" name="price"
+               step="0.01" min="0.01" max="100000"
+               value="{{ food.price if food else '' }}" required>
+
+        <label>Food Image URL</label>
+        <input type="url" name="image_url"
+               value="{{ food.image_url if food else '' }}"
+               placeholder="https://example.com/food.jpg">
+
+        {% if food %}
+        <label>Availability</label>
+        <select name="available">
+            <option value="1"
+                {% if food.available %}selected{% endif %}>
+                Available
+            </option>
+
+            <option value="0"
+                {% if not food.available %}selected{% endif %}>
+                Unavailable
+            </option>
+        </select>
+        {% endif %}
+
+        <button class="btn full-btn" type="submit">
+            {{ "Update Food" if food else "Add Food" }}
+        </button>
+
+    </form>
+
+</main>
+</body>
+</html>

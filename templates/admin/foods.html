@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HIMAJA | Manage Food</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>HIMAJA ADMIN</h2>
+    <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+</nav>
+
+<main class="container">
+
+    <h1>Manage Food Items</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <a href="{{ url_for('add_food') }}" class="btn">
+        + Add New Food
+    </a>
+
+    <div class="table-wrapper">
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Food Name</th>
+            <th>Price</th>
+            <th>Availability</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for food in foods %}
+        <tr>
+            <td>{{ food.id }}</td>
+            <td>{{ food.name }}</td>
+            <td>₹{{ "%.2f"|format(food.price) }}</td>
+
+            <td>
+                {% if food.available %}
+                    <span class="status">Available</span>
+                {% else %}
+                    <span class="danger-text">Unavailable</span>
+                {% endif %}
+            </td>
+
+            <td>
+                <a href="{{ url_for('edit_food', food_id=food.id) }}"
+                   class="small-btn">Edit</a>
+
+                <form method="POST"
+                      action="{{ url_for('delete_food', food_id=food.id) }}"
+                      class="inline-form"
+                      onsubmit="return confirm('Delete this food item?')">
+
+                    <input type="hidden" name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button class="danger-btn">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+    </div>
+
+</main>
+</body>
+</html>

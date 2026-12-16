@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIMAJA Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>HIMAJA ADMIN</h2>
+
+    <form method="POST" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+        <button class="nav-btn">Logout</button>
+    </form>
+</nav>
+
+<main class="container">
+
+    <h1>Admin Dashboard</h1>
+    <p>Welcome to HIMAJA Restaurant Management.</p>
+
+    <div class="food-grid">
+
+        <div class="stat-card">
+            <h2>{{ food_count }}</h2>
+            <p>Total Food Items</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ order_count }}</h2>
+            <p>Total Orders</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ customer_count }}</h2>
+            <p>Total Customers</p>
+        </div>
+
+    </div>
+
+    <div class="admin-links">
+        <a href="{{ url_for('admin_foods') }}" class="btn">
+            Manage Food Items
+        </a>
+
+        <a href="{{ url_for('admin_orders') }}" class="btn">
+            Manage Orders
+        </a>
+
+        <a href="{{ url_for('home') }}" class="btn">
+            View Customer Website
+        </a>
+    </div>
+
+</main>
+</body>
+</html>

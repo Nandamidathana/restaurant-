@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIMAJA | Food Ordering</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>🍽 HIMAJA</h2>
+    <div>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('cart_view') }}">Cart</a>
+        <a href="{{ url_for('my_orders') }}">My Orders</a>
+        <form method="POST" action="{{ url_for('logout') }}" class="inline-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="nav-btn">Logout</button>
+        </form>
+    </div>
+</nav>
+
+<header class="hero">
+    <h1>Welcome to HIMAJA Restaurant</h1>
+    <p>Delicious food, fresh ingredients and fast delivery.</p>
+    <a href="#menu" class="btn">Explore Menu</a>
+</header>
+
+<main class="container" id="menu">
+
+    <h2>Our Delicious Menu</h2>
+
+    <form method="GET" action="{{ url_for('home') }}" class="search-form">
+        <input type="text" name="search"
+               placeholder="Search your favourite food..."
+               value="{{ search }}">
+        <button class="btn">Search</button>
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="food-grid">
+
+        {% for food in foods %}
+        <div class="food-card">
+
+            <img src="{{ food.image_url or 'https://placehold.co/400x250?text=HIMAJA+Food' }}"
+                 alt="{{ food.name }}">
+
+            <div class="food-info">
+                <h3>{{ food.name }}</h3>
+
+                <p>{{ food.description }}</p>
+
+                <h3 class="price">₹{{ "%.2f"|format(food.price) }}</h3>
+
+                <form method="POST"
+                      action="{{ url_for('add_to_cart', food_id=food.id) }}">
+                    <input type="hidden" name="csrf_token"
+                           value="{{ csrf_token() }}">
+                    <button class="btn" type="submit">Add to Cart</button>
+                </form>
+            </div>
+
+        </div>
+        {% else %}
+            <p>No food items found. Please check back later.</p>
+        {% endfor %}
+
+    </div>
+</main>
+
+<footer>
+    <p>© 2026 HIMAJA Restaurant. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

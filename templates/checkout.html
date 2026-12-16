@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIMAJA | Checkout</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>🍽 HIMAJA</h2>
+    <a href="{{ url_for('home') }}">Home</a>
+</nav>
+
+<main class="form-container">
+
+    <h1>Delivery Checkout</h1>
+
+    <h3>Order Summary</h3>
+
+    {% for item in items %}
+        <p>
+            {{ item.name }} × {{ item.quantity }}
+            <span>₹{{ "%.2f"|format(item.subtotal) }}</span>
+        </p>
+    {% endfor %}
+
+    <h2>Total: ₹{{ "%.2f"|format(total) }}</h2>
+
+    <hr>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('checkout') }}">
+
+        <input type="hidden" name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <label>Delivery Address</label>
+        <textarea name="address" rows="4"
+                  placeholder="Enter your complete delivery address"
+                  maxlength="500" required></textarea>
+
+        <label>Phone Number</label>
+        <input type="tel" name="phone"
+               placeholder="Enter phone number"
+               maxlength="20" required>
+
+        <label>Payment Method</label>
+        <input type="text" value="Cash on Delivery (COD)" readonly>
+
+        <button class="btn full-btn" type="submit">
+            Place Order
+        </button>
+
+    </form>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HIMAJA | Manage Orders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>HIMAJA RESTAURANT</h2>
+
+    <div>
+        <a href="/home">Home</a>
+        <a href="/cart">Cart</a>
+        <a href="/orders">My Orders</a>
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+<main class="container">
+
+    <h1>Customer Orders</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% for order in orders %}
+
+    <div class="order-card">
+
+        <h2>Order #{{ order.id }}</h2>
+
+        <p>Customer: {{ order.fullname }}</p>
+        <p>Email: {{ order.email }}</p>
+        <p>Phone: {{ order.phone }}</p>
+        <p>Address: {{ order.address }}</p>
+
+        <h3>Ordered Food Items</h3>
+
+        {% if order_items[order.id] %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Food Name</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in order_items[order.id] %}
+                <tr>
+                    <td>{{ item.food_name }}</td>
+                    <td>₹{{ "%.2f"|format(item.price) }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>₹{{ "%.2f"|format(item.subtotal) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+            <p>No item details available for this order.</p>
+        {% endif %}
+
+        <h3>Total: ₹{{ "%.2f"|format(order.total) }}</h3>
+
+        <p>Payment: {{ order.payment_method }}</p>
+       <p>
+    Order Status:
+    <strong>{{ order.status }}</strong>
+</p>
+
+    </div>
+
+    {% else %}
+
+        <p>No customer orders yet.</p>
+
+    {% endfor %}
+
+</main>
+</body>
+</html>
