@@ -287,8 +287,10 @@ def login():
 
         flash("Invalid email or password.")
 
-    return render_template("login.html")
+    if "csrf_token" not in session:
+        session["csrf_token"] = secrets.token_urlsafe(32)
 
+    return render_template("login.html")
 
 @app.route("/logout", methods=["POST"])
 @login_required
